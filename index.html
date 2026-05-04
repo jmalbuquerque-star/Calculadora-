@@ -1,0 +1,202 @@
+Com certeza! Para dar aquele ar nostálgico dos anos 90, vamos usar uma paleta de cores baseada nos clássicos tons de cinza ("Putty"), botões com sombras internas e externas para dar profundidade e uma fonte que lembre os visores de cristal líquido (LCD).
+Aqui está o código completo, unificado em um único arquivo HTML para facilitar o teste:
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Retro 90s</title>
+    <style>
+        /* Reset e Estilo do Corpo */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #3d5a80; /* Azul fundo clássico */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Estrutura da Calculadora */
+        .calculator {
+            background-color: #c0c0c0; /* Cinza clássico Windows 95 */
+            width: 320px;
+            padding: 15px;
+            border-top: 3px solid #ffffff;
+            border-left: 3px solid #ffffff;
+            border-right: 3px solid #808080;
+            border-bottom: 3px solid #808080;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Visor LCD */
+        .display {
+            background-color: #8da18d; /* Verde LCD antigo */
+            color: #1a1a1a;
+            text-align: right;
+            padding: 10px;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            height: 60px;
+            border-top: 3px solid #808080;
+            border-left: 3px solid #808080;
+            border-right: 3px solid #ffffff;
+            border-bottom: 3px solid #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        /* Grade de Botões */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        /* Estilo dos Botões Retro */
+        button {
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #808080;
+            border-bottom: 2px solid #808080;
+            cursor: pointer;
+            outline: none;
+        }
+
+        button:active {
+            border-top: 2px solid #808080;
+            border-left: 2px solid #808080;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            padding-top: 17px;
+            padding-left: 17px;
+            padding-bottom: 13px;
+            padding-right: 13px;
+        }
+
+        .operator {
+            color: #d90429;
+        }
+
+        .equal {
+            grid-column: span 2;
+            background-color: #c0c0c0;
+        }
+
+        .clear {
+            grid-column: span 2;
+            color: #2b2d42;
+        }
+
+        /* Responsividade para telas muito pequenas */
+        @media (max-width: 350px) {
+            .calculator {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="appendOperator('/')">/</button>
+        
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button class="operator" onclick="appendOperator('*')">x</button>
+        
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button class="operator" onclick="appendOperator('-')">-</button>
+        
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button class="operator" onclick="appendOperator('+')">+</button>
+        
+        <button onclick="appendNumber('0')">0</button>
+        <button onclick="appendNumber('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+    let currentInput = '0';
+
+    function updateDisplay() {
+        display.innerText = currentInput;
+    }
+
+    function appendNumber(number) {
+        if (currentInput === '0') {
+            currentInput = number;
+        } else {
+            currentInput += number;
+        }
+        updateDisplay();
+    }
+
+    function appendOperator(op) {
+        const lastChar = currentInput.slice(-1);
+        if (['+', '-', '*', '/'].includes(lastChar)) {
+            currentInput = currentInput.slice(0, -1) + op;
+        } else {
+            currentInput += op;
+        }
+        updateDisplay();
+    }
+
+    function clearDisplay() {
+        currentInput = '0';
+        updateDisplay();
+    }
+
+    function deleteLast() {
+        if (currentInput.length > 1) {
+            currentInput = currentInput.slice(0, -1);
+        } else {
+            currentInput = '0';
+        }
+        updateDisplay();
+    }
+
+    function calculate() {
+        try {
+            // Usamos eval para simplicidade, mas em apps reais deve-se sanitizar ou usar um parser
+            currentInput = eval(currentInput).toString();
+            updateDisplay();
+        } catch (e) {
+            currentInput = "Erro";
+            updateDisplay();
+            setTimeout(clearDisplay, 1500);
+        }
+    }
+</script>
+
+</body>
+</html>
+
+```
+### O que faz essa calculadora ser "Retro"?
+ 1. **Bevel & Emboss (Chanfro e Entalhe):** Usei bordas duplas com cores contrastantes (#ffffff e #808080). Isso simula o efeito de luz batendo em um objeto plástico 3D, típico das interfaces do Windows 95/98.
+ 2. **Esquema de Cores:** O cinza clássico (#c0c0c0) e o visor verde-oliva escurecido simulam os painéis de calculadoras físicas da Casio ou Texas Instruments.
+ 3. **Feedback Visual:** Ao clicar nos botões, as bordas se invertem e o texto se desloca levemente, dando a sensação real de um botão físico sendo pressionado.
+ 4. **Responsividade:** O container usa max-width e unidades flexíveis, garantindo que ela se ajuste bem à tela do celular sem perder o formato de "calculadora de mão".
